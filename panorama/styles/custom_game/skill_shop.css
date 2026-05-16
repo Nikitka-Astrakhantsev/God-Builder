@@ -1,0 +1,319 @@
+/* === ОБЩИЕ СТИЛИ === */
+.SkillShopRoot {
+    width: 100%;
+    height: 650px;
+    flow-children: down;
+    padding: 20px;
+    background-color: #0a0f14e6;
+}
+
+/* === ВЕРХНЯЯ ПАНЕЛЬ (ТВОЙ БИЛД) - ПО ЦЕНТРУ === */
+.PanelTop {
+    width: 100%;
+    height: 120px;
+    margin-bottom: 15px;
+    overflow: noclip;
+}
+
+.CenterGroup {
+    width: fit-children;
+    height: 100%;
+    flow-children: down;
+    horizontal-align: center;
+    overflow: noclip;
+}
+
+.SearchEntry {
+    width: 200px;
+    height: 36px;
+    vertical-align: bottom;
+    horizontal-align: right;
+    margin-right: 50px;
+}
+
+#PanelTopLabel {
+    font-size: 24px;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+    horizontal-align: center;
+    text-shadow: 2px 2px 0px 2 #000000;
+    font-weight: bold;
+}
+
+/* Общий класс для контейнеров слотов */
+.HeroSlots {
+    width: fit-children;
+    height: fit-children;
+    flow-children: right;
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#2a3540), to(#1a222a));
+    border: 2px solid #4a5a6a;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0px 4px 12px 0px #00000099;
+    overflow: noclip;
+}
+
+/* Универсальный стиль для кнопок (скиллы и билд) */
+.SkillButton {
+    width: 64px;
+    height: 64px;
+    margin-right: 6px;
+    background-color: #0d1218;
+    border: 2px solid #3a4652;
+    border-radius: 6px;
+    transition-property: pre-transform-scale2d, border-color, box-shadow;
+    transition-duration: 0.15s;
+    box-shadow: 0px 2px 6px 0px #00000066;
+    padding: 0px;
+    overflow: noclip;
+}
+
+.SkillButton:hover {
+    pre-transform-scale2d: 1.05;
+    border-color: #0f50ff;      
+    box-shadow: 0px 4px 12px 0px #0f50f0;  
+}
+
+.Tooltip {
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#1e2a34), to(#141c24));
+    border: 2px solid #ffd700;
+    border-radius: 6px;
+    box-shadow: 0px 8px 16px 0px #000000cc;
+    
+    /* Текст (применяется напрямую к Label) */
+    color: #f0f0f0;
+    font-size: 16px;
+    padding: 8px 14px;
+    white-space: nowrap;
+    text-shadow: 1px 1px 0px 2 #000000;
+    
+    /* Абсолютное позиционирование, чтобы не влиять на поток */
+    vertical-align: bottom;
+    horizontal-align: center;
+    
+    transform: translateY(-120px);
+    
+    /* Плавное появление */
+    opacity: 1.0;
+    transition-property: opacity, transform;
+    transition-duration: 0.1s;
+    transition-timing-function: ease-in-out;
+    
+    /* Изначально скрыт */
+    visibility: collapse;
+}
+
+.SkillButton:active {
+    pre-transform-scale2d: 0.98;
+}
+
+.SkillButton DOTAAbilityImage {
+    width: 100%;
+    height: 100%;
+    margin: 0px;
+    padding: 0px;
+    overflow: noclip;
+}
+
+/* === СЕТКА ГЕРОЕВ (ОСНОВНАЯ ЧАСТЬ) === */
+#HeroGridContainer {
+    width: 100%;
+    height: fill-parent-flow(1.0);
+    flow-children: right;
+    margin-bottom: 10px;
+}
+
+.HeroGrid {
+    width: fill-parent-flow(1.0);
+    height: 100%;
+    flow-children: down;
+    margin-right: 8px;
+    background-color: #1a222a88;
+    border: 1px solid #2a3540;
+    border-radius: 6px;
+    padding: 6px 4px;
+}
+
+.HeroGrid:last-child {
+    margin-right: 0px;
+}
+
+.HeroGridRow {
+    width: 100%;
+    height: fill-parent-flow(1.0);
+    flow-children: right;
+    margin-bottom: 4px;
+    padding-top: 4px;           /* ← добавить */
+    padding-bottom: 4px;        /* ← добавить */
+}
+
+.HeroGridRow:last-child {
+    margin-bottom: 0px;
+}
+
+.HeroButton {
+    width: 50px;
+    height: 50px;
+    margin-right: 3px;
+    margin-left: 3px;
+    background-color: #10161c;
+    border: 2px solid #2a3540;
+    border-radius: 4px;
+    transition-property: pre-transform-scale2d, border-color, brightness;
+    transition-duration: 0.15s;
+    box-shadow: 0px 4px 8px 0px #00000066;
+    padding: 2px;
+    overflow: clip;
+}
+
+.HeroButton:hover {
+    pre-transform-scale2d: 1.08;
+    border-color: #ffffff;
+    brightness: 1.2;
+}
+
+.BrightLevel1 {
+    border-color: #064e3b;
+    border-width: 2px;
+    brightness: 1.05;
+    box-shadow: 0 0 4px rgba(6, 78, 59, 0.3);
+}
+
+.BrightLevel2 {
+    border-color: #047857;
+    border-width: 3px;
+    brightness: 1.15;
+    box-shadow: 0 0 8px rgba(4, 120, 87, 0.5);
+}
+
+.BrightLevel3 {
+    border-color: #10b981;
+    border-width: 4px;
+    brightness: 1.25;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+}
+
+.BrightLevel4 {
+    border-color: #34d399;
+    border-width: 5px;
+    brightness: 1.45;
+    box-shadow: 0 0 20px rgba(52, 211, 153, 0.9), 0 0 32px rgba(52, 211, 153, 0.5);
+}
+
+.HeroButton:active {
+    pre-transform-scale2d: 0.98;
+}
+
+.HeroButton DOTAHeroImage {
+    width: 100%;
+    height: 100%;
+    texture-sampling: point;
+    border-radius: 2px;
+}
+
+/* Цветовые индикаторы атрибутов */
+#StrengthHeroesGrid .HeroButton {
+    border-bottom-color: #c23a2b;
+    border-bottom-width: 4px;
+}
+
+#AgilityHeroesGrid .HeroButton {
+    border-bottom-color: #3c9e4d;
+    border-bottom-width: 4px;
+}
+
+#IntellegenceHeroesGrid .HeroButton {
+    border-bottom-color: #3a7bd5;
+    border-bottom-width: 4px;
+}
+
+#UniversalHeroesGrid .HeroButton {
+    border-bottom-color: #d4af37;
+    border-bottom-width: 4px;
+}
+
+/* === НИЖНЯЯ ОБЛАСТЬ (ЛЕВАЯ ПАНЕЛЬ + ПРАВАЯ ТЕКСТОВАЯ) === */
+.BottomContainer {
+    width: 100%;
+    height: fit-children;
+    flow-children: right;
+    margin-top: 5px;
+}
+
+/* Панель способностей на продажу - слева */
+.PanelBottom {
+    width: fit-children;
+    height: fit-children;
+    flow-children: down;
+    horizontal-align: left;
+    margin-right: 20px; /* Отступ от текстовой панели справа */
+}
+
+.PanelBottom Label {
+    font-size: 18px;
+    color: #b0c4de;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    text-align: left;          
+    horizontal-align: left;
+    text-shadow: 1px 1px 0px 2 #000000;
+}
+
+/* Специальный контейнер для кнопок внизу, если нужно чуть меньше размером */
+.SmallSkillSlots {
+    width: fit-children;
+    height: fit-children;
+    flow-children: right;
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#2a3540), to(#1a222a));
+    border: 2px solid #4a5a6a;
+    border-radius: 8px;
+    padding: 6px;              /* Чуть меньше внутренний отступ */
+    box-shadow: 0px 4px 12px 0px #00000099;
+}
+
+/* Текстовая панель с ценами - справа внизу */
+.PriceInfoPanel {
+    width: fit-children;
+    height: fit-children;
+    flow-children: down;
+    vertical-align: bottom;    /* Прижимаем к низу строки */
+    horizontal-align: right;   /* Уедет вправо, т.к. родитель flow-children: right */
+    background-color: #0d1218cc;
+    border-left: 4px solid #ffd700;
+    padding: 10px 15px;
+    border-radius: 4px;
+    box-shadow: 0px 2px 8px 0px #000000;
+}
+
+.PriceInfoPanel Label {
+    font-size: 18px;
+    color: #e0e0e0;
+    text-align: right;
+    horizontal-align: right;
+    margin: 2px 0px;
+}
+
+.PriceLabel {
+    color: #aaccff;
+    font-weight: bold;
+}
+
+#NormalSkillPrice, #UltimateSkillPrice {
+    color: #ffd700;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.GhostDragContainer {
+    width: 64px;
+    height: 64px;
+    opacity: 0.7;
+}
+
+.GhostDragContainer .GhostAbilityImage {
+    width: 100%;
+    height: 100%;
+}

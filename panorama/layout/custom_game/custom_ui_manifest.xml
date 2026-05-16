@@ -1,0 +1,6 @@
+<root>
+    <Panel>
+        <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/skill_shop.xml" />
+        <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/item_rewards.xml" />
+    </Panel>
+</root>

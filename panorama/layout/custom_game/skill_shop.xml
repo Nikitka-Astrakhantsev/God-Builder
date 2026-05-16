@@ -1,0 +1,507 @@
+<root>
+    <styles>
+        <include src="s2r://panorama/styles/dotastyles.vcss_c" />
+        <include src="file://{resources}/styles/custom_game/skill_shop.css" />
+    </styles>
+
+    <scripts>
+        <include src="file://{resources}/scripts/custom_game/skill_shop.js" />
+    </scripts>
+
+    <Panel class="SkillShopRoot" visible="false" hittest="true">
+        <!-- Билд игрока -->
+        <Panel id="PlayerBuild" class="PanelTop">
+            <!-- Центральный блок -->
+            <Panel id="CenterGroup" class="CenterGroup">
+                <Label text="#YourBuildTitle" id="PanelTopLabel" />
+                <Panel id="BuildSlotsContainer" class="HeroSlots" />
+            </Panel>
+            
+            <!-- TextEntry справа, позиционируется абсолютно в рамках родителя -->
+            <TextEntry id="SearchEntry" class="SearchEntry" ontextentrychange="SkillShop.OnSearchTextChanged()" />
+        </Panel>
+
+
+        <!-- ====== СЕТКА ГЕРОЕВ ====== -->
+        <Panel id="HeroGridContainer" class="HeroGridContainer">
+
+            <!--                   -->
+            <!--        Сила       -->
+            <!--                   -->
+            <Panel id="StrengthHeroesGrid" class="HeroGrid">
+                <!-- Строка 1 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_alchemist')" id='grid_button_alchemist'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_alchemist' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_axe')" id='grid_button_axe'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_axe" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_bristleback')" id='grid_button_bristleback'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_bristleback" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_centaur')" id='grid_button_centaur'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_centaur" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_chaos_knight')" id='grid_button_chaos_knight'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_chaos_knight" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_dawnbreaker')" id='grid_button_dawnbreaker'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_dawnbreaker" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_doom_bringer')" id='grid_button_doom_bringer'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_doom_bringer" />
+                    </Button>
+                </Panel>
+                <!-- Строка 2 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_dragon_knight')" id='grid_button_dragon_knight'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_dragon_knight' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_earth_spirit')" id='grid_button_earth_spirit'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_earth_spirit" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_earthshaker')" id='grid_button_earthshaker'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_earthshaker" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_elder_titan')" id='grid_button_elder_titan'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_elder_titan" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_ember_spirit')" id='grid_button_ember_spirit'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_ember_spirit" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_huskar')" id='grid_button_huskar'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_huskar" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_kunkka')" id='grid_button_kunkka'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_kunkka" />
+                    </Button>
+                </Panel>
+                <!-- Строка 3 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_legion_commander')" id='grid_button_legion_commander'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_legion_commander' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_life_stealer')" id='grid_button_life_stealer'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_life_stealer" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_mars')" id='grid_button_mars'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_mars" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_night_stalker')" id='grid_button_night_stalker'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_night_stalker" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_ogre_magi')" id='grid_button_ogre_magi'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_ogre_magi" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_omniknight')" id='grid_button_omniknight'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_omniknight" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_primal_beast')" id='grid_button_primal_beast'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_primal_beast" />
+                    </Button>
+                </Panel>
+                <!-- Строка 4 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_pudge')" id='grid_button_pudge'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_pudge'/>
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_slardar')" id='grid_button_slardar'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_slardar" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_spirit_breaker')" id='grid_button_spirit_breaker'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_spirit_breaker" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_sven')" id='grid_button_sven'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_sven" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_tidehunter')" id='grid_button_tidehunter'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_tidehunter" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_tiny')" id='grid_button_tiny'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_tiny" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_treant')" id='grid_button_treant'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_treant" />
+                    </Button>
+                </Panel>
+                <!-- Строка 5 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_tusk')" id='grid_button_tusk'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_tusk' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_abyssal_underlord')" id='grid_button_abyssal_underlord'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_abyssal_underlord" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_undying')" id='grid_button_undying'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_undying" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_skeleton_king')" id='grid_button_skeleton_king'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname="npc_dota_hero_skeleton_king" />
+                    </Button>
+                </Panel>
+            </Panel>
+
+            <!--                   -->
+            <!--      Ловкость     -->
+            <!--                   -->
+            <Panel id="AgilityHeroesGrid" class="HeroGrid">
+                <!-- Строка 1 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_antimage')" id='grid_button_antimage'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_antimage' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_arc_warden')" id='grid_button_arc_warden'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_arc_warden" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_bloodseeker')" id='grid_button_bloodseeker'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_bloodseeker" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_bounty_hunter')" id='grid_button_bounty_hunter'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_bounty_hunter" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_clinkz')" id='grid_button_clinkz'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_clinkz" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_drow_ranger')" id='grid_button_drow_ranger'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_drow_ranger" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_faceless_void')" id='grid_button_faceless_void'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_faceless_void" />
+                    </Button>
+                </Panel>
+                <!-- Строка 2 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_gyrocopter')" id='grid_button_gyrocopter'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_gyrocopter' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_hoodwink')" id='grid_button_hoodwink'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_hoodwink" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_juggernaut')" id='grid_button_juggernaut'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_juggernaut" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_lone_druid')" id='grid_button_lone_druid'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_lone_druid" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_luna')" id='grid_button_luna'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_luna" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_medusa')" id='grid_button_medusa'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_medusa" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_meepo')" id='grid_button_meepo'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_meepo" />
+                    </Button>
+                </Panel>
+                <!-- Строка 3 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_monkey_king')" id='grid_button_monkey_king'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_monkey_king' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_morphling')" id='grid_button_morphling'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_morphling" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_naga_siren')" id='grid_button_naga_siren'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_naga_siren" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_phantom_assassin')" id='grid_button_phantom_assassin'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_phantom_assassin" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_phantom_lancer')" id='grid_button_phantom_lancer'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_phantom_lancer" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_razor')" id='grid_button_razor'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_razor" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_riki')" id='grid_button_riki'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_riki" />
+                    </Button>
+                </Panel>
+                <!-- Строка 4 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_nevermore')" id='grid_button_nevermore'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_nevermore' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_slark')" id='grid_button_slark'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_slark" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_sniper')" id='grid_button_sniper'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_sniper" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_spectre')" id='grid_button_spectre'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_spectre" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_templar_assassin')" id='grid_button_templar_assassin'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_templar_assassin" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_terrorblade')" id='grid_button_terrorblade'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_terrorblade" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_troll_warlord')" id='grid_button_troll_warlord'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_troll_warlord" />
+                    </Button>
+                </Panel>
+                <!-- Строка 5 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_ursa')" id='grid_button_ursa'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_ursa' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_viper')" id='grid_button_viper'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_viper" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_weaver')" id='grid_button_weaver'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_weaver" />
+                    </Button>
+                </Panel>
+            </Panel>
+
+            <!--                   -->
+            <!--      Интеллект    -->
+            <!--                   -->
+            <Panel id="IntellegenceHeroesGrid" class="HeroGrid">
+                <!-- Строка 1 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_ancient_apparition')" id='grid_button_ancient_apparition'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_ancient_apparition' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_crystal_maiden')" id='grid_button_crystal_maiden'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_crystal_maiden" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_death_prophet')" id='grid_button_death_prophet'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_death_prophet" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_disruptor')" id='grid_button_disruptor'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_disruptor" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_enchantress')" id='grid_button_enchantress'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_enchantress" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_grimstroke')" id='grid_button_grimstroke'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_grimstroke" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_jakiro')" id='grid_button_jakiro'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_jakiro" />
+                    </Button>
+                </Panel>
+                <!-- Строка 2 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_keeper_of_the_light')" id='grid_button_keeper_of_the_light'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_keeper_of_the_light' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_leshrac')" id='grid_button_leshrac'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_leshrac" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_lich')" id='grid_button_lich'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_lich" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_lina')" id='grid_button_lina'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_lina" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_lion')" id='grid_button_lion'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_lion" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_muerta')" id='grid_button_muerta'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_muerta" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_furion')" id='grid_button_furion'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_furion" />
+                    </Button>
+                </Panel>
+                <!-- Строка 3 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_necrolyte')" id='grid_button_necrolyte'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_necrolyte' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_oracle')" id='grid_button_oracle'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_oracle" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_obsidian_destroyer')" id='grid_button_obsidian_destroyer'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_obsidian_destroyer" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_puck')" id='grid_button_puck'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_puck" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_pugna')" id='grid_button_pugna'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_pugna" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_queenofpain')" id='grid_button_queenofpain'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_queenofpain" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_ringmaster')" id='grid_button_ringmaster'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_ringmaster" />
+                    </Button>
+                </Panel>
+                <!-- Строка 4 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_rubick')" id='grid_button_rubick'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_rubick' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_shadow_demon')" id='grid_button_shadow_demon'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_shadow_demon" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_shadow_shaman')" id='grid_button_shadow_shaman'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_shadow_shaman" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_silencer')" id='grid_button_silencer'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_silencer" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_skywrath_mage')" id='grid_button_skywrath_mage'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_skywrath_mage" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_storm_spirit')" id='grid_button_storm_spirit'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_storm_spirit" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_tinker')" id='grid_button_tinker'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_tinker" />
+                    </Button>
+                </Panel>
+                <!-- Строка 5 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_warlock')" id='grid_button_warlock'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_warlock' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_witch_doctor')" id='grid_button_witch_doctor'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_witch_doctor" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_zuus')" id='grid_button_zuus'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_zuus" />
+                    </Button>
+                </Panel>
+            </Panel>
+
+            <!--                   -->
+            <!--     Универсалы    -->
+            <!--                   -->
+            <Panel id="UniversalHeroesGrid" class="HeroGrid">
+                <!-- Строка 1 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_abaddon')" id='grid_button_abaddon'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_abaddon' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_bane')" id='grid_button_bane'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_bane" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_batrider')" id='grid_button_batrider'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_batrider" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_beastmaster')" id='grid_button_beastmaster'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_beastmaster" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_brewmaster')" id='grid_button_brewmaster'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_brewmaster" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_broodmother')" id='grid_button_broodmother'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_broodmother" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_chen')" id='grid_button_chen'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_chen" />
+                    </Button>
+                </Panel>
+                <!-- Строка 2 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_rattletrap')" id='grid_button_rattletrap'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_rattletrap' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_dark_seer')" id='grid_button_dark_seer'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_dark_seer" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_dark_willow')" id='grid_button_dark_willow'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_dark_willow" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_dazzle')" id='grid_button_dazzle'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_dazzle" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_enigma')" id='grid_button_enigma'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_enigma" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_invoker')" id='grid_button_invoker'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_invoker" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_wisp')" id='grid_button_wisp'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_wisp" />
+                    </Button>
+                </Panel>
+                <!-- Строка 3 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_lycan')" id='grid_button_lycan'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_lycan' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_magnataur')" id='grid_button_magnataur'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_magnataur" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_marci')" id='grid_button_marci'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_marci" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_mirana')" id='grid_button_mirana'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_mirana" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_nyx_assassin')" id='grid_button_nyx_assassin'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_nyx_assassin" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_pangolier')" id='grid_button_pangolier'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_pangolier" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_phoenix')" id='grid_button_phoenix'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_phoenix" />
+                    </Button>
+                </Panel>
+                <!-- Строка 4 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_sand_king')" id='grid_button_sand_king'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_sand_king' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_snapfire')" id='grid_button_snapfire'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_snapfire" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_techies')" id='grid_button_techies'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_techies" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_shredder')" id='grid_button_shredder'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_shredder" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_vengefulspirit')" id='grid_button_vengefulspirit'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_vengefulspirit" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_venomancer')" id='grid_button_venomancer'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_venomancer" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_visage')" id='grid_button_visage'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_visage" />
+                    </Button>
+                </Panel>
+                <!-- Строка 5 -->
+                <Panel class="HeroGridRow">
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_void_spirit')" id='grid_button_void_spirit'>
+                        <DOTAHeroImage heroimagestyle="icon" heroname='npc_dota_hero_void_spirit' />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_windrunner')" id='grid_button_windrunner'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_windrunner" />
+                    </Button>
+                    <Button class="HeroButton" onactivate="SkillShop.onHeroSelected('npc_dota_hero_winter_wyvern')" id='grid_button_winter_wyvern'>
+                        <DOTAHeroImage heroimagestyle="icon"  heroname="npc_dota_hero_winter_wyvern" />
+                    </Button>
+                </Panel>
+            </Panel>
+        </Panel>
+
+        
+        <!-- 3. СКИЛЛЫ ВЫБРАННОГО ГЕРОЯ И ЦЕНЫ -->
+        <Panel class="BottomContainer">
+            <!-- Левая часть: Способности на продажу -->
+            <Panel id="SelectedHeroPanel" class="PanelBottom" visible="false">
+                <Label text="#AbilitiesForSaleTitle" />
+                <!-- Используем класс SmallSkillSlots для контейнера и SmallSkillButton для кнопок (в JS нужно будет создавать их) -->
+                <Panel id="SelectedHeroSlotsContainer" class="SmallSkillSlots" />
+            </Panel>
+
+            <!-- Правая часть: Информация о ценах -->
+            <Panel class="PriceInfoPanel">
+                <Label text="#CurrentNormalAbilityPrice" />
+                <Label id="NormalSkillPrice" text="1000" /> <!-- Заменишь из JS -->
+                <Label text="#CurrentUltimatePrice" />
+                <Label id="UltimateSkillPrice" text="3000" /> <!-- Заменишь из JS -->
+            </Panel>
+        </Panel>
+    </Panel>
+</root>

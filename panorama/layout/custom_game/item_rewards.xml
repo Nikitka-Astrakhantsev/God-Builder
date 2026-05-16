@@ -1,0 +1,29 @@
+<root>
+    <styles>
+        <include src="s2r://panorama/styles/dotastyles.vcss_c" />
+        <include src="file://{resources}/styles/custom_game/item_rewards.css" />
+    </styles>
+
+
+    <scripts>
+        <include src="file://{resources}/scripts/custom_game/item_rewards.js" />
+    </scripts>
+
+
+    <Panel class="ItemRewardsRoot" hittest="false">
+        <!-- Значок уведомления о новой награде -->
+        <Image id="RewardNotification" src="file://{images}/notification.png" visible="false"/>
+
+        <!-- Основная панель с контентом-->
+        <Panel id="RewardsPanel" visible="false">
+            <Label id="ExplainerText" text="#ChooseSetPrompt" />
+            <Panel id="KitButtonsContainer" class="KitSelectionPanel">
+                <Panel id="KitSlot0" class="KitSlot" />
+                <Panel id="KitSlot1" class="KitSlot" />
+                <Panel id="KitSlot2" class="KitSlot" />
+                <Panel id="KitSlot3" class="KitSlot" />
+                <Panel id="KitSlot4" class="KitSlot" />
+            </Panel>
+        </Panel>
+    </Panel>
+</root>
